@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="SKYCAST — a clear, considered view of the weather.">
+  <title>SKYCAST — Weather, at a glance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar shell">
+    <a class="brand" href="#" aria-label="Skycast home"><span class="brand-mark"><i data-lucide="cloud-sun"></i></span><span>SKYCAST</span></a>
+    <form class="search-wrap" id="search-form" role="search" autocomplete="off">
+      <i data-lucide="search" aria-hidden="true"></i><input id="search-input" type="search" placeholder="Search a city…" aria-label="Search for a city" aria-expanded="false" aria-controls="search-results">
+      <button class="search-submit" aria-label="Search"><i data-lucide="arrow-up-right"></i></button>
+      <div class="search-results" id="search-results" role="listbox" aria-label="City search results" hidden></div>
+    </form>
+    <div class="nav-actions">
+      <div class="unit-switch" data-unit="C" role="group" aria-label="Temperature unit"><span class="unit-indicator"></span><button type="button" data-unit="C" class="unit-btn active" aria-pressed="true">°C</button><button type="button" data-unit="F" class="unit-btn" aria-pressed="false">°F</button></div>
+      <button class="icon-button location-button" id="location-button" type="button" aria-label="Use my current location" title="Use my location"><i data-lucide="crosshair"></i></button>
+    </div>
+  </header>
+  <main class="shell dashboard">
+    <div class="section-heading"><div><p class="eyebrow">YOUR WEATHER</p><h1>Weather, <span>at a glance.</span></h1></div><div class="live-indicator"><span></span> LIVE CONDITIONS</div></div>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <section id="weather-content" aria-live="polite" aria-busy="true">
+      <div class="main-grid">
+        <article class="hero-card skeleton" id="hero-card">
+          <div class="hero-top"><div><p class="eyebrow">CURRENT WEATHER</p><h2 id="place-name">Loading weather…</h2><p class="place-meta" id="place-meta">—</p></div><p class="local-time" id="local-time">—</p></div>
+          <div class="hero-weather"><div class="temperature-block"><div class="temperature" id="temperature">—<sup>°</sup></div><div class="condition" id="condition">Fetching conditions</div></div><div class="weather-art" id="weather-art" aria-hidden="true"></div></div>
+          <div class="hero-bottom"><div><span class="mini-label">FEELS LIKE</span><strong id="feels-like">—</strong></div><div class="high-low"><span><i data-lucide="arrow-up"></i><b id="today-high">—</b></span><span><i data-lucide="arrow-down"></i><b id="today-low">—</b></span></div><span class="updated" id="updated-at">—</span></div>
+        </article>
+        <section class="highlights-panel" aria-labelledby="highlights-title"><div class="panel-heading"><div><p class="eyebrow">AT A GLANCE</p><h2 id="highlights-title">Today’s highlights</h2></div><span class="heading-mark"><i data-lucide="sparkles"></i></span></div>
+          <div class="highlight-grid">
+            <article class="highlight-card"><div class="highlight-top"><span>HUMIDITY</span><i data-lucide="droplets"></i></div><div class="highlight-value" id="humidity">—<small>%</small></div><div class="highlight-foot" id="humidity-note">Relative humidity</div></article>
+            <article class="highlight-card"><div class="highlight-top"><span>WIND SPEED</span><i data-lucide="wind"></i></div><div class="highlight-value" id="wind">—<small> km/h</small></div><div class="highlight-foot" id="wind-note">Near surface</div></article>
+            <article class="highlight-card"><div class="highlight-top"><span>VISIBILITY</span><i data-lucide="eye"></i></div><div class="highlight-value" id="visibility">—<small> km</small></div><div class="highlight-foot">Horizontal distance</div></article>
+            <article class="highlight-card accent-card"><div class="highlight-top"><span>FEELS LIKE</span><i data-lucide="thermometer"></i></div><div class="highlight-value" id="feels-highlight">—<small>°</small></div><div class="highlight-foot" id="feels-note">Apparent temperature</div></article>
+          </div>
+        </section>
+      </div>
+      <section class="forecast-section hourly-section" aria-labelledby="hourly-title"><div class="section-title"><div><p class="eyebrow">THE NEXT 24 HOURS</p><h2 id="hourly-title">Hourly forecast</h2></div><div class="scroll-hint"><i data-lucide="move-right"></i> SCROLL TO EXPLORE</div></div><div class="hourly-track" id="hourly-track" tabindex="0" aria-label="Next 24 hours forecast"></div></section>
+      <section class="forecast-section daily-section" aria-labelledby="daily-title"><div class="section-title"><div><p class="eyebrow">PLAN AHEAD</p><h2 id="daily-title">7-day forecast</h2></div><p class="timezone-note" id="timezone-note">LOCAL TIME</p></div><div class="daily-list" id="daily-list"></div></section>
+    </section>
+    <footer class="footer"><span>SKYCAST <span class="footer-dot">·</span> Weather, at a glance.</span><span>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></span></footer>
+  </main>
+</body>
+</html>
